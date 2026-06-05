@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Interface v0.1</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- SOUND TOGGLE -->
+<div class="sound-toggle" id="sound-toggle">
+    <div class="cube"></div>
+    <span>SOUND</span>
+</div>
+
+<!-- INFO BUTTON -->
+<button class="info-btn" id="info-btn">
+    <img src="images/textbook-icon.png" alt="info">
+</button>
+
+<div class="crt-screen">
+
+    <div class="main-container">
+
+        <!-- SLIDER -->
+        <div class="slider-section">
+            <div class="slider-label">INTERFACE SLIDER</div>
+            <input type="range" id="slider" min="1" max="10" value="5" step="1">
+            <div class="slider-scale">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+            </div>
+        </div>
+
+        <!-- PANEL -->
+        <div class="panel">
+            <div class="message-box" id="message-box">
+                System boot complete...<br>
+                Awaiting input.
+            </div>
+
+            <div class="progress-container">
+                <label>AROUSAL LEVEL</label>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <button id="reboot-btn">REBOOT SYSTEM</button>
+        </div>
+
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        <span id="timer">TIME: 00:00</span>
+        <span id="gentleness">GENTLENESS: 100%</span>
+    </div>
+
+</div>
+
+<!-- STARTUP WARNING POPUP -->
+<div id="popup-modal" class="modal hidden">
+    <div class="modal-content">
+        <div id="popup-text"></div>
+        <button id="popup-close">ACKNOWLEDGE</button>
+    </div>
+</div>
+
+<!-- INFO PANEL -->
+<div id="info-panel" class="info-panel hidden">
+    <div class="info-content">
+        <h2>SYSTEM INFO</h2>
+        <p>
+            Made by OKmyfriends.<br><br>
+            What is love without a little wireplay?
+        </p>
+        <button id="info-close">CLOSE</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

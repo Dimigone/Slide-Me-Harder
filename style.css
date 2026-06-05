@@ -1,0 +1,354 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0b0b;
+    color: #7cff7c;
+    font-family: "Courier New", monospace;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* CRT SCREEN */
+.crt-screen {
+    width: 1200px;
+    height: 700px;
+    background: #111;
+    border: 8px solid #444;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.7);
+}
+
+.crt-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+/* LAYOUT */
+.main-container {
+    display: flex;
+    gap: 40px;
+    padding: 30px;
+    height: calc(100% - 60px);
+}
+
+/* SLIDER */
+.slider-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.slider-label {
+    font-size: 26px;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+#slider {
+    width: 650px;
+    appearance: none;
+    background: transparent;
+}
+
+#slider::-webkit-slider-runnable-track {
+    height: 12px;
+    background: #333;
+    border: 2px solid #555;
+}
+
+#slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 30px;
+    height: 55px;
+    background: #7cff7c;
+    margin-top: -22px;
+    border: 2px solid #111;
+}
+
+.slider-scale {
+    width: 650px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18px;
+    font-size: 18px;
+}
+
+/* PANEL */
+.panel {
+    width: 320px;
+    background: #0d0d0d;
+    border: 2px solid #555;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.message-box {
+    background: #000;
+    border: 1px solid #555;
+    padding: 15px;
+    min-height: 160px;
+}
+
+.progress-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.progress-bar {
+    height: 24px;
+    background: #000;
+    border: 1px solid #555;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #7cff7c;
+    transition: width 0.3s;
+}
+
+/* BUTTON */
+#reboot-btn {
+    background: #222;
+    color: #7cff7c;
+    border: 2px solid #555;
+    padding: 12px;
+    cursor: pointer;
+    font-family: "Courier New", monospace;
+}
+
+/* STATUS */
+.status-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #111;
+    border-top: 1px solid #555;
+    padding: 8px 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ==================== POPUP MODAL ==================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: modalFadeIn 0.25s ease-out;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #0a0a0a;
+    border: 3px solid #7cff7c;
+    width: 480px;
+    max-width: 92%;
+    padding: 28px 32px;
+    text-align: center;
+    box-shadow: 0 0 0 6px #111, 0 0 40px rgba(124, 255, 124, 0.35), inset 0 0 25px rgba(0,0,0,0.9);
+    position: relative;
+    animation: popupGlitch 0.45s linear;
+}
+
+.modal-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0px, transparent 4px, rgba(124, 255, 124, 0.07) 4px, rgba(124, 255, 124, 0.07) 8px);
+    pointer-events: none;
+}
+
+@keyframes popupGlitch {
+    0%   { transform: translate(0); }
+    15%  { transform: translate(-4px, 3px); }
+    35%  { transform: translate(4px, -3px); }
+    55%  { transform: translate(-3px, 2px); }
+    75%  { transform: translate(3px, -2px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+#popup-text {
+    font-size: 19px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+    color: #7cff7c;
+    text-shadow: 0 0 10px #7cff7c;
+    min-height: 80px;
+}
+
+#popup-close {
+    background: #111;
+    color: #7cff7c;
+    border: 2px solid #555;
+    padding: 11px 32px;
+    font-family: "Courier New", monospace;
+    font-size: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    transition: all 0.2s;
+}
+
+#popup-close:hover {
+    background: #7cff7c;
+    color: #000;
+    border-color: #7cff7c;
+    box-shadow: 0 0 18px #7cff7c;
+}
+
+.modal.error .modal-content { border-color: #ff4444; }
+.modal.warning .modal-content { border-color: #ffaa00; }
+
+/* SOUND TOGGLE & INFO */
+.sound-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    z-index: 100;
+}
+
+.sound-toggle .cube {
+    width: 34px;
+    height: 34px;
+    border: 2px solid #555;
+    background: #111;
+}
+
+.sound-toggle.active .cube {
+    background: #7cff7c;
+}
+
+.info-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+}
+
+.info-btn img {
+    width: 42px;
+    height: 42px;
+    image-rendering: pixelated;
+}
+
+.info-panel {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.info-panel.hidden {
+    display: none;
+}
+
+.info-content {
+    width: 400px;
+    background: #111;
+    border: 2px solid #555;
+    padding: 20px;
+}
+
+#info-close {
+    margin-top: 15px;
+    background: #222;
+    color: #7cff7c;
+    border: 1px solid #555;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* ====================== CLIMAX EFFECTS ====================== */
+.crt-screen.shake {
+    animation: intenseShake 0.4s linear infinite;
+    box-shadow: 0 0 60px rgba(124, 255, 124, 0.8);
+}
+
+@keyframes intenseShake {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    10%  { transform: translate(-8px, 6px) rotate(-2deg); }
+    20%  { transform: translate(7px, -8px) rotate(2deg); }
+    30%  { transform: translate(-6px, 5px) rotate(-1deg); }
+    40%  { transform: translate(8px, -6px) rotate(2deg); }
+    50%  { transform: translate(-7px, 7px) rotate(-2deg); }
+    60%  { transform: translate(6px, -5px) rotate(1deg); }
+    70%  { transform: translate(-8px, 6px) rotate(-2deg); }
+    80%  { transform: translate(7px, -7px) rotate(2deg); }
+    90%  { transform: translate(-5px, 5px) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* Flicker */
+.crt-screen.flicker,
+.crt-screen.climax {
+    animation: screenFlicker 0.07s infinite alternate !important;
+}
+
+@keyframes screenFlicker {
+    0%   { opacity: 0.98; filter: brightness(1.4); }
+    100% { opacity: 0.15; filter: brightness(0.5); }
+}
+
+/* Combined climax effect */
+.crt-screen.climax {
+    animation: intenseShake 0.35s linear infinite, screenFlicker 0.06s infinite alternate !important;
+    box-shadow: 0 0 90px rgba(124, 255, 124, 0.95) !important;
+}
+
+/* Blackout */
+.crt-screen.blackout {
+    background: #000 !important;
+    box-shadow: none !important;
+    transition: background 0.8s ease-out;
+}
+
+.crt-screen.blackout::before,
+.crt-screen.blackout::after {
+    display: none;
+}
